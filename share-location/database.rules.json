@@ -1,0 +1,10 @@
+{
+  "rules": {
+    "locations": {
+      ".read": true,
+      "$id": {
+        ".write": "!data.exists() && newData.hasChildren(['latitude', 'longitude', 'createdAt']) && newData.child('latitude').isNumber() && newData.child('latitude').val() >= -90 && newData.child('latitude').val() <= 90 && newData.child('longitude').isNumber() && newData.child('longitude').val() >= -180 && newData.child('longitude').val() <= 180 && newData.child('createdAt').isString()"
+      }
+    }
+  }
+}

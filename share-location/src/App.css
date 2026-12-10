@@ -1,0 +1,106 @@
+.home {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 32px 20px;
+  text-align: center;
+}
+
+.home h1 {
+  margin: 0;
+}
+
+.sample-image {
+  width: min(100%, 720px);
+  max-height: 50vh;
+  object-fit: contain;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+}
+
+.home p {
+  max-width: 36rem;
+}
+
+.home button,
+.popup button {
+  font: inherit;
+  font-size: 16px;
+  padding: 10px 24px;
+  border-radius: 6px;
+  color: var(--text-h);
+  background: var(--accent-bg);
+  border: 2px solid transparent;
+  cursor: pointer;
+}
+
+.home button:hover,
+.popup button:hover {
+  border-color: var(--accent-border);
+}
+
+.home button:focus-visible,
+.popup button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.popup-backdrop {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(0, 0, 0, 0.45);
+}
+
+.popup {
+  width: min(420px, 100%);
+  padding: 28px 24px;
+  border-radius: 12px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  text-align: left;
+}
+
+.popup h2 {
+  margin: 0 0 16px;
+}
+
+.popup dl {
+  margin: 0 0 20px;
+  display: grid;
+  gap: 12px;
+}
+
+.popup dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.popup dt {
+  color: var(--text);
+}
+
+.popup dd {
+  margin: 0;
+  color: var(--text-h);
+  font-variant-numeric: tabular-nums;
+}
+
+.popup-status,
+.popup-error {
+  margin: 0 0 20px;
+  color: var(--text-h);
+}
+
+.popup button {
+  width: 100%;
+}
