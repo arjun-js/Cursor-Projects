@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { UPS_PROXY_PATH } from '../config';
-import { getPanePopup, setPanePopup } from '../utils/popupRegistry';
+import { getPanePopup, reclaimPanePopup, setPanePopup } from '../utils/popupRegistry';
 import { displayHost, resolveNavigation } from '../utils/url';
 import './BrowserPane.css';
 
@@ -31,12 +31,26 @@ export default function BrowserPane({ paneId, label, initialUrl = '' }) {
 
   const resolvePopup = useCallback(() => {
     const fromRef = popupRef.current;
-    if (fromRef && !fromRef.closed) return fromRef;
+    if (fromRef) {
+      try {
+        if (!fromRef.closed) return fromRef;
+      } catch {
+        return fromRef;
+      }
+    }
+
     const fromRegistry = getPanePopup(paneId);
     if (fromRegistry) {
       popupRef.current = fromRegistry;
       return fromRegistry;
     }
+
+    const reclaimed = reclaimPanePopup(paneId);
+    if (reclaimed) {
+      popupRef.current = reclaimed;
+      return reclaimed;
+    }
+
     return null;
   }, [paneId]);
 
@@ -44,7 +58,11 @@ export default function BrowserPane({ paneId, label, initialUrl = '' }) {
     setPopupMissing(false);
     const win = resolvePopup();
     if (win) {
-      win.focus();
+      try {
+        win.focus();
+      } catch {
+        setPopupMissing(true);
+      }
       return;
     }
     setPopupMissing(true);
@@ -268,7 +286,8 @@ export default function BrowserPane({ paneId, label, initialUrl = '' }) {
             </p>
             {popupMissing && (
               <p className="browser-pane__popup-missing" role="status">
-                Pop-out was closed. Press <strong>Go</strong> in the address bar to open it again.
+                Could not find the pop-out. If you closed it, press <strong>Go</strong> to open
+                again. If it is minimized, try <strong>Focus pop-out window</strong> once more.
               </p>
             )}
             <div className="browser-pane__popup-actions">
